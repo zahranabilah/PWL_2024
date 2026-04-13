@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WelcomeController; 
+use Illuminate\Http\Request;
+
+Route::get('/hello', [WelcomeController::class, 'hello']);
 
 Route::get('/hello', function () {
     return 'Hello World';
@@ -53,4 +57,19 @@ Route::prefix('admin')->group(function () {
     Route::get('/event', function () {
         return "Halaman Event Admin";
     });
+});
+use App\Http\Controllers\PageController;
+
+Route::get('/', [PageController::class, 'index']);
+Route::get('/about', [PageController::class, 'about']);
+Route::get('/articles/{id}', [PageController::class, 'articles']);
+use App\Http\Controllers\PhotoController;
+
+Route::resource('photos', PhotoController::class);
+Route::resource('photos', PhotoController::class)->only([
+    'index', 'show'
+]);
+//praktikum 3
+Route::get('/greeting', function () {
+    return view('hello', ['name' => 'zahra nabilah']);
 });
